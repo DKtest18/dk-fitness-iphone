@@ -1,0 +1,12 @@
+food101-mobilenetv2.onnx
+  MobileNetV2 fine-tuned on Food-101 by AlexKoff88 (Apache-2.0).
+  Source checkpoint: https://huggingface.co/AlexKoff88/mobilenet_v2_food101
+  Reported top-1 accuracy on the Food-101 test set: 76.3%.
+  This file was exported to ONNX from that checkpoint for in-browser inference.
+  The original ONNX upload on that page does not run; this export does.
+  Food-101 is the ETH Zürich dataset (Bossard, Guillaumin, Van Gool).
+
+pose_landmarker_lite.task
+  MediaPipe Pose Landmarker (lite), Google, Apache-2.0.
+  https://developers.google.com/mediapipe/solutions/vision/pose_landmarker
+  Used only to place shoulders, hips, head, and feet. It does not output body fat.
