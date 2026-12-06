@@ -1,5 +1,5 @@
-const CACHE = "nt-shell-v2";
-const RUNTIME = "nt-runtime-v2";
+const CACHE = "nt-shell-v3";
+const RUNTIME = "nt-runtime-v3";
 const SHELL = [
   "./", "index.html", "css/styles.css", "manifest.webmanifest",
   "js/i18n.js", "js/util.js", "js/api.js", "js/news.js", "js/translate.js", "js/weather.js", "js/market.js", "js/app.js",
