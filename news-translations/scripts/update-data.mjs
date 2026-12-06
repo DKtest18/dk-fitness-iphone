@@ -196,6 +196,74 @@ async function decodeGoogleItems(items) {
   return results;
 }
 
+const HOME_CENTERS = [
+  { name: "Adligenswil", lat: 47.06521, lon: 8.36124, limit: 220 },
+  { name: "Luzern", lat: 47.05017, lon: 8.30931, limit: 70 },
+  { name: "Zürich", lat: 47.3769, lon: 8.5417, limit: 70 },
+  { name: "Zug", lat: 47.1662, lon: 8.5155, limit: 60 },
+  { name: "Bern", lat: 46.948, lon: 7.4474, limit: 60 },
+  { name: "Basel", lat: 47.5596, lon: 7.5886, limit: 60 },
+  { name: "St. Gallen", lat: 47.4245, lon: 9.3767, limit: 50 },
+  { name: "Winterthur", lat: 47.4988, lon: 8.7237, limit: 50 },
+  { name: "Aarau", lat: 47.3925, lon: 8.0444, limit: 45 },
+  { name: "Thun", lat: 46.758, lon: 7.628, limit: 40 },
+  { name: "Lausanne", lat: 46.5197, lon: 6.6323, limit: 50 },
+  { name: "Genève", lat: 46.2044, lon: 6.1432, limit: 50 },
+  { name: "Lugano", lat: 46.0037, lon: 8.9511, limit: 45 },
+  { name: "Chur", lat: 46.8508, lon: 9.532, limit: 40 }
+];
+function distanceKm(aLat, aLon, bLat, bLon) {
+  const rad = Math.PI / 180, dLat = (bLat - aLat) * rad, dLon = (bLon - aLon) * rad;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+async function updateHomes() {
+  console.log("Immobilien: Tageskatalog");
+  const old = await readJson(path.join(DATA_DIR, "homes.json"), { homes: [] });
+  try {
+    const pins = new Map();
+    for (const center of HOME_CENTERS) {
+      const dLat = 0.28;
+      const dLon = 0.28 / Math.cos(center.lat * Math.PI / 180);
+      for (const offer of ["RENT", "SALE"]) {
+        const params = new URLSearchParams({ east: center.lon + dLon, west: center.lon - dLon, north: center.lat + dLat, south: center.lat - dLat, max_count: 400, offer_type: offer });
+        try {
+          const list = await fetchJson("https://flatfox.ch/api/v1/pin/?" + params, { timeout: 30000 });
+          list.map(pin => ({ ...pin, _distance: distanceKm(center.lat, center.lon, pin.latitude, pin.longitude) }))
+            .sort((a, b) => a._distance - b._distance)
+            .slice(0, center.limit)
+            .forEach(pin => { if (!pins.has(pin.pk)) pins.set(pin.pk, pin); });
+        } catch (error) { console.log("  ", center.name, offer, error.message); }
+        await sleep(80);
+      }
+    }
+    console.log("  ", pins.size, "Inserate werden geladen …");
+    const homes = (await mapLimit([...pins.values()], 5, async pin => {
+      const data = await fetchJson(`https://flatfox.ch/api/v1/public-listing/?pk=${pin.pk}&expand=images`, { timeout: 20000 });
+      const item = data.results?.[0];
+      if (!item) return null;
+      return {
+        pk: item.pk, latitude: item.latitude, longitude: item.longitude,
+        offer_type: item.offer_type, object_category: item.object_category, object_type: item.object_type,
+        price_display: item.price_display, rent_gross: item.rent_gross, rent_net: item.rent_net,
+        number_of_rooms: item.number_of_rooms, surface_living: item.surface_living, surface_property: item.surface_property,
+        floor: item.floor, year_built: item.year_built, public_title: item.public_title, pitch_title: item.pitch_title,
+        short_title: item.short_title, description: item.description, description_title: item.description_title,
+        city: item.city, zipcode: item.zipcode, street: item.street, public_address: item.public_address,
+        attributes: item.attributes, agency: item.agency,
+        images: (item.images || []).slice(0, 14).map(img => ({ url: img.url, url_thumb_m: img.url_thumb_m, url_listing_search: img.url_listing_search }))
+      };
+    })).filter(Boolean);
+    if (!homes.length) throw new Error("keine Inserate");
+    const result = { updated: new Date().toISOString(), centers: HOME_CENTERS.map(({ name, lat, lon }) => ({ name, lat, lon })), homes };
+    await writeFile(path.join(DATA_DIR, "homes.json"), JSON.stringify(result));
+    console.log("homes.json:", homes.length, "Inserate,", (JSON.stringify(result).length / 1024 / 1024).toFixed(2), "MB");
+  } catch (error) {
+    console.log("Immobilien-Fehler:", error.message);
+    if (!old.homes?.length) await writeFile(path.join(DATA_DIR, "homes.json"), JSON.stringify({ updated: new Date().toISOString(), centers: [], homes: [] }));
+  }
+}
+
 let translationCache = {};
 function cacheKey(text, from, to) { return `${from}:${to}:${hash(text)}`; }
 async function googleTranslate(text, from, to) {
@@ -382,6 +450,7 @@ await mkdir(DATA_DIR, { recursive: true });
 translationCache = await readJson(path.join(DATA_DIR, "translation-cache.json"), {});
 await updateNews();
 await updateCars();
+await updateHomes();
 const entries = Object.entries(translationCache);
 const trimmed = Object.fromEntries(entries.slice(Math.max(0, entries.length - 4000)));
 await writeFile(path.join(DATA_DIR, "translation-cache.json"), JSON.stringify(trimmed));
