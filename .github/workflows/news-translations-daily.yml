@@ -2,11 +2,13 @@ name: News & Translations Tagesupdate
 
 on:
   schedule:
+    # 04:00 UTC im Sommer, 05:00 UTC im Winter; der Job prüft 06:00 Uhr in Zürich.
     - cron: "0 4,5 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update:
@@ -33,18 +35,10 @@ jobs:
       - name: Nachrichten und Fahrzeuge aktualisieren
         working-directory: news-translations
         run: npm run update-data
-      - name: Daten auf den Pages-Branch übertragen
+      - name: Daten per Pull Request veröffentlichen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p /tmp/nt-data
-          cp news-translations/data/news.json news-translations/data/cars.json news-translations/data/translation-cache.json /tmp/nt-data/
-          git fetch origin gh-pages || true
-          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
-            git checkout -f -B gh-pages origin/gh-pages
-          else
-            git checkout -f -B gh-pages origin/main
-          fi
-          mkdir -p news-translations/data
-          cp /tmp/nt-data/*.json news-translations/data/
           git add news-translations/data/news.json news-translations/data/cars.json news-translations/data/translation-cache.json
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
@@ -52,5 +46,12 @@ jobs:
           fi
           git config user.name "News Translations Bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -B news-data-updates
           git commit -m "News & Translations: Datenupdate $(TZ=Europe/Zurich date '+%Y-%m-%d %H:%M')"
-          git push origin gh-pages
+          git push -f origin news-data-updates
+          PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=DKtest18:news-data-updates" --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="News & Translations: Datenupdate" -f head="news-data-updates" -f base="main" -f body="Automatisches Datenupdate um 06:00 Uhr Schweizer Zeit." --jq '.number')
+          fi
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge
+          git push origin --delete news-data-updates || true
