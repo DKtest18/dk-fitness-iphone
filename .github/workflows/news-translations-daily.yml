@@ -49,9 +49,15 @@ jobs:
           git checkout -B news-data-updates
           git commit -m "News & Translations: Datenupdate $(TZ=Europe/Zurich date '+%Y-%m-%d %H:%M')"
           git push -f origin news-data-updates
-          PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=DKtest18:news-data-updates" --jq '.[0].number // empty')
+          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          AUTH="Authorization: Bearer $GH_TOKEN"
+          PR=$(curl -sf -H "$AUTH" -H "Accept: application/vnd.github+json" "$API/pulls?state=open&head=DKtest18:news-data-updates" | jq -r '.[0].number // empty')
           if [ -z "$PR" ]; then
-            PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="News & Translations: Datenupdate" -f head="news-data-updates" -f base="main" -f body="Automatisches Datenupdate um 06:00 Uhr Schweizer Zeit." --jq '.number')
+            PR=$(jq -n --arg title "News & Translations: Datenupdate" --arg head "news-data-updates" --arg base "main" --arg body "Automatisches Datenupdate um 06:00 Uhr Schweizer Zeit." '{title:$title,head:$head,base:$base,body:$body}' | curl -sf -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @- "$API/pulls" | jq -r '.number')
           fi
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge
+          if [ -z "$PR" ] || [ "$PR" = "null" ]; then
+            echo "Pull Request konnte nicht erstellt werden."
+            exit 1
+          fi
+          curl -sf -X PUT -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d '{"merge_method":"merge"}' "$API/pulls/$PR/merge"
           git push origin --delete news-data-updates || true
