@@ -48,5 +48,7 @@ jobs:
           git commit -m "News & Translations: Datenupdate $(TZ=Europe/Zurich date '+%Y-%m-%d %H:%M')"
           # Dieses Repository erlaubt GitHub Actions keine eigenen Pull Requests.
           # Es werden ausschliesslich die generierten Datendateien aktualisiert.
+          git fetch origin main
+          git rebase origin/main
           git push origin news-data-updates:main
           git push origin --delete news-data-updates || true
