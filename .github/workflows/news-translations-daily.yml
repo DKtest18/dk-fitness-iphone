@@ -1,0 +1,56 @@
+name: News & Translations Tagesupdate
+
+on:
+  schedule:
+    - cron: "0 4,5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    if: github.repository == 'DKtest18/dk-fitness-iphone' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Schweizer Ortszeit prüfen
+        if: github.event_name == 'schedule'
+        run: |
+          HOUR=$(TZ=Europe/Zurich date +%H)
+          if [ "$HOUR" != "06" ]; then
+            echo "Kein 06:00-Lauf, übersprungen."
+            exit 0
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: news-translations/package-lock.json
+      - name: Abhängigkeiten installieren
+        working-directory: news-translations
+        run: npm ci
+      - name: Nachrichten und Fahrzeuge aktualisieren
+        working-directory: news-translations
+        run: npm run update-data
+      - name: Daten auf den Pages-Branch übertragen
+        run: |
+          mkdir -p /tmp/nt-data
+          cp news-translations/data/news.json news-translations/data/cars.json news-translations/data/translation-cache.json /tmp/nt-data/
+          git fetch origin gh-pages || true
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git checkout -f -B gh-pages origin/gh-pages
+          else
+            git checkout -f -B gh-pages origin/main
+          fi
+          mkdir -p news-translations/data
+          cp /tmp/nt-data/*.json news-translations/data/
+          git add news-translations/data/news.json news-translations/data/cars.json news-translations/data/translation-cache.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git config user.name "News Translations Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "News & Translations: Datenupdate $(TZ=Europe/Zurich date '+%Y-%m-%d %H:%M')"
+          git push origin gh-pages

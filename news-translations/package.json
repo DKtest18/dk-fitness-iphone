@@ -1,0 +1,13 @@
+{
+  "name": "news-translations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-fähige iPhone-PWA für Nachrichten, Übersetzungen, Wetter, Immobilien und Autos.",
+  "type": "module",
+  "scripts": {
+    "update-data": "node scripts/update-data.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}
