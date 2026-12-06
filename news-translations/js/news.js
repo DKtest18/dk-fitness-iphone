@@ -107,6 +107,7 @@
   function filteredItems() {
     const q = state.query.toLowerCase().trim();
     return state.items.filter(item => {
+      if (!U.api.sourceById(item.sourceId) || !U.api.sourceEnabled(item.sourceId)) return false;
       if (state.selected !== "all" && item.sourceId !== state.selected) return false;
       if (!q) return true;
       return (displayTitle(item) + " " + displaySummary(item) + " " + item.source).toLowerCase().includes(q);
@@ -315,5 +316,5 @@
     U.$("#scores-list").addEventListener("click", e => { const card = e.target.closest("[data-score]"); if (card) openScore(card.dataset.score); });
     setInterval(() => { if (U.$("#page-news").classList.contains("active")) fetchScores(); }, 60000);
   }
-  window.NT.news = { initUI, loadInitial, refreshNews, renderSources, renderList, translateNewItems, state, displayTitle };
+  window.NT.news = { initUI, loadInitial, refreshNews, renderSources, renderScores, renderList, translateNewItems, state, displayTitle };
 })();
