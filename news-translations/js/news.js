@@ -66,7 +66,9 @@
     renderList();
     renderScores();
     fetchScores();
-    if (navigator.onLine) refreshNews(true);
+    const updated = data && data.updated ? new Date(data.updated).getTime() : 0;
+    const fresh = updated && (Date.now() - updated) < 12 * 3600000;
+    if (navigator.onLine && !fresh) refreshNews(true);
   }
   async function refreshNews(silent) {
     if (state.refreshing) return;
@@ -236,7 +238,7 @@
     try {
       const now = new Date();
       const date = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
-      const data = await U.fetchJSON("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=" + date, {}, 15000);
+      const data = await U.fetchJSON("https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=" + date, {}, 15000);
       state.scores = (data.events || []).map(event => {
         const competition = (event.competitions || [])[0] || {};
         const competitors = competition.competitors || [];
@@ -286,7 +288,7 @@
     content.appendChild(facts);
     U.$("#detail-note").textContent = U.t("source") + ": Livescore";
     try {
-      const data = await U.fetchJSON("https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=" + encodeURIComponent(id), {}, 12000);
+      const data = await U.fetchJSON("https://site.web.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=" + encodeURIComponent(id), {}, 12000);
       const events = data.keyEvents || [];
       if (events.length) {
         const h = document.createElement("h2"); h.textContent = U.t("liveScores"); content.appendChild(h);
