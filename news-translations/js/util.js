@@ -26,7 +26,20 @@
     try { return new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "sq-AL", { hour: "2-digit", minute: "2-digit" }).format(date); } catch (e) { return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
   }
   function formatDate(date, lang, opts) {
-    try { return new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "sq-AL", opts || { weekday: "long", day: "numeric", month: "long" }).format(date); } catch (e) { return date.toLocaleDateString(); }
+    opts = opts || { weekday: "long", day: "numeric", month: "long" };
+    if (lang === "sq") {
+      const weekdays = ["e diel", "e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë"];
+      const weekdaysShort = ["die", "hën", "mar", "mër", "enj", "pre", "sht"];
+      const months = ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"];
+      const monthsShort = ["jan", "shk", "mar", "pri", "maj", "qer", "kor", "gus", "sht", "tet", "nën", "dhj"];
+      const parts = [];
+      if (opts.weekday) parts.push((opts.weekday === "short" ? weekdaysShort : weekdays)[date.getDay()] + ",");
+      if (opts.day && opts.month) parts.push(date.getDate() + " " + (opts.month === "short" ? monthsShort : months)[date.getMonth()]);
+      else if (opts.day) parts.push(String(date.getDate()));
+      if (opts.hour) parts.push(formatTime(date, lang));
+      return parts.join(" ") || String(date.getDate());
+    }
+    try { return new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "sq-AL", opts).format(date); } catch (e) { return date.toLocaleDateString(); }
   }
   function relativeDate(value) {
     const date = new Date(value);
