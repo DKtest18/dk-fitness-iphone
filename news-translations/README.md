@@ -2,6 +2,10 @@
 
 Eine schlanke, grauweisse iPhone-PWA für **Nachrichten, Übersetzungen, Wetter, Immobilien und AutoScout24**. Die Oberfläche ist standardmässig **albanisch** und lässt sich in den Einstellungen auf **Deutsch** umstellen.
 
+**Live-App:** [https://dktest18.github.io/dk-fitness-iphone/news-translations/](https://dktest18.github.io/dk-fitness-iphone/news-translations/)
+
+**Quellcode:** Branch `feature/news-translations-app` in diesem Repository.
+
 ## Funktionen
 
 - **News:** Bota Sot, Gazeta Express, 20 Minuten, BILD, Telegrafi, Blick sowie Livescore, Immobilien und AutoScout. Alle Meldungen erscheinen in einem Feed, sortiert nach Zeit. Quellen lassen sich ein-/ausblenden und eigene RSS-Feeds hinzufügen.
@@ -36,7 +40,7 @@ Die App läuft danach im Vollbild und funktioniert mit den zuletzt gespeicherten
 - **Übersetzung:** Die App enthält keine KI-Assistenz. Für automatische Übersetzungen wird ein Online-Übersetzungsdienst verwendet. Ohne Internet funktionieren gespeicherte Übersetzungen, aber keine neuen.
 - **OCR:** Tesseract.js läuft lokal im Browser. Beim ersten Laden der OCR-Komponenten und Sprachdaten ist Internet nötig.
 - **Gazeta Express:** Die Seite blockiert direkte automatisierte Abrufe. Die App verwendet den Google-News-Feed und dekodiert die Originaladressen, zeigt Quelle und verfügbare Inhalte ohne Weiterleitung an.
-- **Newhome.ch:** Der direkte Zugriff ist durch Cloudflare geschützt. Die Immobiliensuche verwendet deshalb die offene Flatfox-Schnittstelle. Es werden Live-Inserate nach Region und Filtern geladen.
+- **Newhome.ch:** Der direkte Zugriff ist durch Cloudflare geschützt. Die Immobiliensuche verwendet deshalb die offene Flatfox-Schnittstelle. Ein täglicher Katalog deckt Adligenswil und 13 weitere Regionen ab; Region, Umkreis, Zimmer und Preis werden direkt in der App gefiltert.
 - **AutoScout24:** Die Browser-Schnittstelle erlaubt keine direkte CORS-Verbindung. Ein täglicher Katalog mit aktuellen und beliebten Fahrzeugen wird serverseitig erstellt und in der App vollständig durchsuchbar gemacht.
 - **Artikel:** Wo ein Verlag den Volltext technisch nicht freigibt, zeigt die App die verfügbare Zusammenfassung direkt an, ohne auf eine externe Seite weiterzuleiten.
 
