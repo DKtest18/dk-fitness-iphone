@@ -23,7 +23,8 @@
   }
   function localRemove(key) { try { localStorage.removeItem("nt:" + key); } catch (e) {} }
   function formatTime(date, lang) {
-    try { return new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "sq-AL", { hour: "2-digit", minute: "2-digit" }).format(date); } catch (e) { return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+    if (lang === "sq") return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+    try { return new Intl.DateTimeFormat(lang === "de" ? "de-CH" : "sq-AL", { hour: "2-digit", minute: "2-digit", hour12: false }).format(date); } catch (e) { return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
   }
   function formatDate(date, lang, opts) {
     opts = opts || { weekday: "long", day: "numeric", month: "long" };

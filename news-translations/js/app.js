@@ -61,6 +61,8 @@
       if (!input) return;
       U.api.setSourceEnabled(input.dataset.sourceToggle, input.checked);
       U.news.renderSources();
+      U.news.renderList();
+      U.news.renderScores();
     });
     U.$("#settings-sources").addEventListener("click", e => {
       const button = e.target.closest("[data-remove-source]");
@@ -68,6 +70,8 @@
       U.api.removeCustomSource(button.dataset.removeSource);
       renderSources();
       U.news.renderSources();
+      U.news.renderList();
+      U.news.renderScores();
     });
     U.$("#add-source-form").addEventListener("submit", async e => {
       e.preventDefault();
