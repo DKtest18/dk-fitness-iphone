@@ -35,9 +35,7 @@ jobs:
       - name: Nachrichten und Fahrzeuge aktualisieren
         working-directory: news-translations
         run: npm run update-data
-      - name: Daten per Pull Request veröffentlichen
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Daten direkt auf dem Pages-Branch veröffentlichen
         run: |
           git add news-translations/data/news.json news-translations/data/cars.json news-translations/data/homes.json news-translations/data/translation-cache.json
           if git diff --cached --quiet; then
@@ -48,16 +46,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout -B news-data-updates
           git commit -m "News & Translations: Datenupdate $(TZ=Europe/Zurich date '+%Y-%m-%d %H:%M')"
-          git push -f origin news-data-updates
-          API="https://api.github.com/repos/$GITHUB_REPOSITORY"
-          AUTH="Authorization: Bearer $GH_TOKEN"
-          PR=$(curl -sf -H "$AUTH" -H "Accept: application/vnd.github+json" "$API/pulls?state=open&head=DKtest18:news-data-updates" | jq -r '.[0].number // empty')
-          if [ -z "$PR" ]; then
-            PR=$(jq -n --arg title "News & Translations: Datenupdate" --arg head "news-data-updates" --arg base "main" --arg body "Automatisches Datenupdate um 06:00 Uhr Schweizer Zeit." '{title:$title,head:$head,base:$base,body:$body}' | curl -sf -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @- "$API/pulls" | jq -r '.number')
-          fi
-          if [ -z "$PR" ] || [ "$PR" = "null" ]; then
-            echo "Pull Request konnte nicht erstellt werden."
-            exit 1
-          fi
-          curl -sf -X PUT -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d '{"merge_method":"merge"}' "$API/pulls/$PR/merge"
+          # Dieses Repository erlaubt GitHub Actions keine eigenen Pull Requests.
+          # Es werden ausschliesslich die generierten Datendateien aktualisiert.
+          git push origin news-data-updates:main
           git push origin --delete news-data-updates || true
