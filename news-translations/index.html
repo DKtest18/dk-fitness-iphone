@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f4">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="News &amp; Translations">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; font-src 'self' data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="News, përkthime, mot, banesa dhe automjete – shqip dhe gjermanisht.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>News &amp; Translations</title>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v14.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 7h12v11.5a2.5 2.5 0 0 0 5 0V7"/><path d="M7.5 7h5v4h-5zM7.5 14H11M7.5 17h7"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2c0 4-2 7-5 9M5.5 9c1 3 3.5 5 7 6M13 21l4-10 4 10M14.5 17h5"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><path d="M7 17a4 4 0 1 1 .6-7.95A5.5 5.5 0 0 1 18 11a3 3 0 0 1 0 6z"/><path d="M12 2v2M4.9 4.9l1.4 1.4M2 12h2M19 5l-1.4 1.4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 16-1-5 2-5h12l2 5-1 5M4 11h16M6 16v3M18 16v3"/><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/><path d="M8 6l1-2.5h6L16 6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2-1.2L14 3h-4l-.5 2.7a8 8 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 2 1.2L10 21h4l.5-2.7a8 8 0 0 0 2-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.5-1L20 12M4 12l2.4 5a7 7 0 0 0 11.5-1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="m4 7 4-4 4 4M8 3v14M20 17l-4 4-4-4M16 21V7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-3h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M5 9H2v6h3l5 4V5zM14 9a4 4 0 0 1 0 6M17 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 10 8 18 18 18a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-9-9l2-2z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="17" r="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand-mark"><svg><use href="#i-news"></use></svg></div>
+      <div class="brand-copy">
+        <strong>News &amp; Translations</strong>
+        <span id="header-date">—</span>
+      </div>
+      <button class="weather-now" id="header-weather" aria-label="Moti">
+        <svg id="header-weather-icon"><use href="#i-weather"></use></svg>
+        <span><b id="header-temp">–°</b><small id="header-place">Adligenswil</small></span>
+      </button>
+    </div>
+    <div class="time-row">
+      <span id="header-time">--:--</span>
+      <span id="header-updated">Adligenswil</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page active" id="page-news" aria-labelledby="news-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">NEWS &amp; TRANSLATIONS</p><h1 id="news-title" data-i18n="newsTitle">Lajmet</h1></div>
+        <button class="round-button" id="refresh-news" data-i18n-aria="refresh"><svg><use href="#i-refresh"></use></svg></button>
+      </div>
+      <label class="search-box"><svg><use href="#i-search"></use></svg><input id="news-search" type="search" data-i18n-placeholder="searchNews" placeholder="Kërko lajme …" autocomplete="off"></label>
+      <div class="chips" id="news-sources" aria-label="Burimet"></div>
+      <div id="scores-panel" class="scores-panel" hidden>
+        <div class="section-title"><h2 data-i18n="liveScores">Rezultatet live</h2><span id="scores-updated"></span></div>
+        <div id="scores-list" class="scores-list"></div>
+      </div>
+      <div class="section-title"><h2 data-i18n="latestNews">Lajmet më të reja</h2><span id="news-count"></span></div>
+      <div id="news-list" class="card-list"></div>
+      <div id="news-status" class="inline-status" role="status"></div>
+      <button id="news-more" class="secondary-button full-width" hidden data-i18n="loadMore">Shfaq më shumë</button>
+      <div id="article-view" class="article-view" hidden></div>
+    </section>
+
+    <section class="page" id="page-translate" aria-labelledby="translate-title">
+      <div class="page-heading"><div><p class="eyebrow">PËRKTHIMI</p><h1 id="translate-title" data-i18n="translateTitle">Përkthyesi</h1></div></div>
+      <div class="translator-card">
+        <div class="language-row">
+          <label><span data-i18n="from">Nga</span><select id="translate-source"></select></label>
+          <button id="swap-languages" class="swap-button" aria-label="Ndërro gjuhët"><svg><use href="#i-swap"></use></svg></button>
+          <label><span data-i18n="to">Në</span><select id="translate-target"></select></label>
+        </div>
+        <textarea id="source-text" rows="6" data-i18n-placeholder="enterText" placeholder="Shkruaj tekstin këtu …"></textarea>
+        <div class="translator-actions">
+          <label class="secondary-button file-button"><svg><use href="#i-camera"></use></svg><span data-i18n="photo">Foto / tekst</span><input id="photo-input" type="file" accept="image/*" hidden></label>
+          <button id="translate-button" class="primary-button"><svg><use href="#i-translate"></use></svg><span data-i18n="translate">Përkthe</span></button>
+        </div>
+        <div id="translate-status" class="inline-status" role="status"></div>
+        <img id="photo-preview" class="photo-preview" alt="" hidden>
+      </div>
+      <div id="translation-result" class="translation-result" hidden>
+        <div class="result-heading"><span data-i18n="result">Përkthimi</span><div><button id="copy-translation" class="icon-button" aria-label="Kopjo"><svg><use href="#i-copy"></use></svg></button><button id="speak-translation" class="icon-button" aria-label="Dëgjo"><svg><use href="#i-speaker"></use></svg></button></div></div>
+        <p id="translated-text" class="translated-text"></p>
+      </div>
+      <div class="section-title"><h2 data-i18n="history">Historiku</h2><button id="clear-history" class="text-button" data-i18n="clearHistory">Pastro</button></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <section class="page" id="page-weather" aria-labelledby="weather-title">
+      <div class="page-heading"><div><p class="eyebrow">M O T I</p><h1 id="weather-title" data-i18n="weatherTitle">Moti</h1></div><button class="round-button" id="refresh-weather" aria-label="Moti"><svg><use href="#i-refresh"></use></svg></button></div>
+      <form id="weather-search-form" class="search-form"><label class="search-box"><svg><use href="#i-pin"></use></svg><input id="weather-location-input" type="search" data-i18n-placeholder="searchPlace" placeholder="Kërko vendndodhje …" autocomplete="off"></label><button class="primary-button" data-i18n="search">Kërko</button></form>
+      <div id="weather-status" class="inline-status" role="status"></div>
+      <div id="weather-content"></div>
+    </section>
+
+    <section class="page" id="page-homes" aria-labelledby="homes-title">
+      <div class="page-heading"><div><p class="eyebrow">NEWHOME · FLATFOX</p><h1 id="homes-title" data-i18n="homesTitle">Immobilien</h1></div></div>
+      <form id="homes-form" class="filter-card">
+        <div class="segmented" id="home-offer"><button type="button" data-value="RENT" class="selected" data-i18n="rent">Me qira</button><button type="button" data-value="SALE" data-i18n="buy">Në shitje</button></div>
+        <label class="field"><span data-i18n="region">Rajoni / vendi</span><input id="home-region" type="text" value="Adligenswil" autocomplete="off"></label>
+        <div class="field-grid three"><label class="field"><span data-i18n="radius">Rrezja km</span><input id="home-radius" type="number" min="1" max="100" value="15" inputmode="numeric"></label><label class="field"><span data-i18n="roomsFrom">Dhoma nga</span><input id="home-rooms-min" type="number" min="1" max="20" step="0.5" value="1" inputmode="decimal"></label><label class="field"><span data-i18n="priceTo">Çmimi deri</span><input id="home-price-max" type="number" min="0" step="500" placeholder="CHF" inputmode="numeric"></label></div>
+        <button class="primary-button full-width" type="submit"><svg><use href="#i-search"></use></svg><span data-i18n="findHomes">Kërko banesa</span></button>
+      </form>
+      <div class="section-title"><h2><span data-i18n="results">Rezultatet</span> <span id="homes-count"></span></h2></div>
+      <div id="homes-status" class="inline-status" role="status"></div>
+      <div id="homes-list" class="card-list"></div>
+      <button id="homes-more" class="secondary-button full-width" hidden data-i18n="loadMore">Shfaq më shumë</button>
+      <div id="home-detail" class="detail-view" hidden></div>
+    </section>
+
+    <section class="page" id="page-cars" aria-labelledby="cars-title">
+      <div class="page-heading"><div><p class="eyebrow">AUTOSCOUT24</p><h1 id="cars-title" data-i18n="carsTitle">Automjetet</h1></div></div>
+      <form id="cars-form" class="filter-card">
+        <label class="field"><span data-i18n="make">Marka</span><select id="car-make"><option value="">—</option></select></label>
+        <label class="field"><span data-i18n="modelSearch">Modeli / kërkimi</span><input id="car-query" type="search" data-i18n-placeholder="modelPlaceholder" placeholder="p.sh. Golf, BMW 320 …" autocomplete="off"></label>
+        <div class="field-grid"><label class="field"><span data-i18n="yearFrom">Viti nga</span><input id="car-year-min" type="number" min="1950" max="2027" placeholder="2015" inputmode="numeric"></label><label class="field"><span data-i18n="priceTo">Çmimi deri</span><input id="car-price-max" type="number" min="0" step="500" placeholder="CHF" inputmode="numeric"></label><label class="field"><span data-i18n="kmTo">Kilometrat deri</span><input id="car-km-max" type="number" min="0" step="5000" placeholder="km" inputmode="numeric"></label><label class="field"><span data-i18n="fuel">Karburanti</span><select id="car-fuel"><option value="" data-i18n="all">Të gjitha</option><option value="petrol" data-i18n="petrol">Benzinë</option><option value="diesel">Diesel</option><option value="electric" data-i18n="electric">Elektrike</option><option value="hybrid" data-i18n="hybrid">Hibride</option></select></label></div>
+        <button class="primary-button full-width" type="submit"><svg><use href="#i-search"></use></svg><span data-i18n="findCars">Kërko automjete</span></button>
+      </form>
+      <div class="section-title"><h2><span data-i18n="results">Rezultatet</span> <span id="cars-count"></span></h2><span id="cars-updated" class="small-note"></span></div>
+      <div id="cars-status" class="inline-status" role="status"></div>
+      <div id="cars-list" class="card-list"></div>
+      <button id="cars-more" class="secondary-button full-width" hidden data-i18n="loadMore">Shfaq më shumë</button>
+      <div id="car-detail" class="detail-view" hidden></div>
+    </section>
+
+    <section class="page" id="page-settings" aria-labelledby="settings-title">
+      <div class="page-heading"><div><p class="eyebrow">NEWS &amp; TRANSLATIONS</p><h1 id="settings-title" data-i18n="settingsTitle">Cilësimet</h1></div></div>
+      <div class="settings-card">
+        <h2 data-i18n="appLanguage">Gjuha e aplikacionit</h2>
+        <div class="segmented language-switch" id="language-switch"><button type="button" data-lang="sq" class="selected">Shqip</button><button type="button" data-lang="de">Deutsch</button></div>
+      </div>
+      <div class="settings-card">
+        <h2 data-i18n="newsSources">Burimet e lajmeve</h2>
+        <p class="help-text" data-i18n="sourcesHelp">Zgjidh cilat faqe shfaqen. Mund të shtosh edhe RSS-in e një faqeje.</p>
+        <div id="settings-sources" class="source-settings"></div>
+        <form id="add-source-form" class="add-source-form">
+          <h3 data-i18n="addSource">Shto faqe lajmesh</h3>
+          <label class="field"><span data-i18n="sourceName">Emri i faqes</span><input id="new-source-name" type="text" required maxlength="40" placeholder="p.sh. Klan Kosova"></label>
+          <label class="field"><span data-i18n="sourceFeed">Adresa RSS</span><input id="new-source-url" type="url" required placeholder="https://…/feed/" inputmode="url"></label>
+          <button class="secondary-button full-width" type="submit"><svg><use href="#i-plus"></use></svg><span data-i18n="addSourceButton">Shto</span></button>
+          <div id="add-source-status" class="inline-status" role="status"></div>
+        </form>
+      </div>
+      <div class="settings-card">
+        <h2 data-i18n="offlineTitle">Përdorimi offline dhe përditësimi</h2>
+        <p class="help-text" data-i18n="offlineHelp">Lajmet përditësohen çdo ditë rreth orës 06:00. Artikujt e hapur dhe përkthimet ruhen në telefon. Pa internet shfaqen të dhënat e fundit.</p>
+        <button id="update-app" class="secondary-button full-width"><svg><use href="#i-refresh"></use></svg><span data-i18n="updateData">Përditëso të dhënat tani</span></button>
+        <div id="update-status" class="inline-status" role="status"></div>
+        <button id="clear-cache" class="text-button danger" data-i18n="clearCache">Fshi të dhënat e ruajtura</button>
+      </div>
+      <div class="settings-card">
+        <h2 data-i18n="installTitle">Instalo në iPhone</h2>
+        <ol class="install-steps"><li data-i18n="installStep1">Hape këtë faqe në Safari.</li><li data-i18n="installStep2">Shtyp butonin „Shpërndaj“ (katrori me shigjetë).</li><li data-i18n="installStep3">Zgjidh „Shto në ekranin kryesor“.</li></ol>
+      </div>
+      <p class="privacy-note"><svg><use href="#i-info"></use></svg><span data-i18n="privacyNote">Pa reklama, pa gjurmim, pa dritare kërcyese. Burimet tregohen te çdo artikull. Përkthimi dhe OCR kërkojnë internet; shumë funksione janë të përdorshme offline.</span></p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button class="tab active" data-page="news"><svg><use href="#i-news"></use></svg><span data-i18n="tabNews">Lajme</span></button>
+    <button class="tab" data-page="translate"><svg><use href="#i-translate"></use></svg><span data-i18n="tabTranslate">Përkthe</span></button>
+    <button class="tab" data-page="weather"><svg><use href="#i-weather"></use></svg><span data-i18n="tabWeather">Moti</span></button>
+    <button class="tab" data-page="homes"><svg><use href="#i-home"></use></svg><span data-i18n="tabHomes">Banesa</span></button>
+    <button class="tab" data-page="cars"><svg><use href="#i-car"></use></svg><span data-i18n="tabCars">Auto</span></button>
+    <button class="tab" data-page="settings"><svg><use href="#i-settings"></use></svg><span data-i18n="tabSettings">Cilësime</span></button>
+  </nav>
+</div>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/util.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/news.js"></script>
+<script defer src="js/translate.js"></script>
+<script defer src="js/weather.js"></script>
+<script defer src="js/market.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
