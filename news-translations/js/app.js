@@ -12,6 +12,8 @@
       window.scrollTo({ top: 0, behavior: "auto" });
       if (page === "news" && !U.news.state.items.length) U.news.loadInitial();
       if (page === "settings") renderSources();
+      if (page === "homes") U.market.ensureHomes();
+      if (page === "cars") U.market.loadCars();
     }
   };
   window.NT.app = app;
